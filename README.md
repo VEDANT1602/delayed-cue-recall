@@ -10,7 +10,7 @@ On a second delayed task built from smartphone movement data, the auxiliary obje
 
 `python study/verify.py` checks the archived curves and survival summaries without training a network. The [CPU training instructions](study/README.md) give the dependencies and measured-data cache for retraining. The simulator and results in the repository root predate this study.
 
-Learning experiment by Vedant Thaker, Independent Researcher, Jeffersonville, Indiana, USA. Revised November 24, 2026. [Preparation record](study/PREPARATION.md)
+Learning experiment by Vedant Thaker. [Edition history](study/PREPARATION.md) · [Technical-report catalog](https://github.com/VEDANT1602/research-library/blob/main/CATALOG.md)
 
 [Paper (PDF)](manuscript.pdf) · [Editable text](manuscript.md) · [Methods and study files](study/README.md) · [Manuscript history](study/VERSION.md)
 
