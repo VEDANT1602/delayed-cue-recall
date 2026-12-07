@@ -1,8 +1,16 @@
-# Distractor forecasting delayed recall acquisition on two controlled tasks
+# Learning to predict the distractor slowed cue recall
 
-Learning experiment by Vedant Thaker, Independent Researcher, Jeffersonville, Indiana, USA. Revised November 24, 2026.
+The cue-only GRU took 70 updates on average to reach sustained 90% recall. Adding a next-distractor prediction loss raised that to 78.75 updates across 16 paired seeds (mean difference 8.75, 95% seed-bootstrap interval 5.63–11.88).
 
-A recurrent classifier must preserve a cue through a sequence of distractors. A second output can predict the next distractor well even though the distractor sequence carries no information about the cue. In a width-12 gated recurrent unit (GRU), adding a next-symbol loss with weight 0.5 increased the mean time to sustained 90% recall from 70.00 to 78.75 optimizer updates. The paired difference was 8.75 updates (95% seed-bootstrap interval 5.63–11.88) across the 16 seeds and ten-update assessment schedule specified in a GitHub commit. A later analysis of the same runs at every update gave 8.81 additional updates under an eleven-consecutive-pass rule. On a second task constructed from measured smartphone movements, forecasting delayed acquisition in all twelve pairs. One failed run accounted for 88% of the summed terminal accuracy gap on that task. For intact activity windows the two training objectives differed by 0.66 percentage points in mean macro-F1 across four seeds. The evidence for a timing cost concerns the two delayed decisions with deliberately uninformative distractors.
+![Fraction of runs still below the sustained-recall criterion, by training objective and evaluation update](study/acquisition.png)
+
+The entrance cue determines the turn. The intervening symbols follow a learnable pattern independent of that cue. Both objectives used the same width-12 GRU and the same evaluation visits every ten updates. Measuring every update later gave a difference of 8.81 updates under an eleven-consecutive-pass rule. [Planned comparison](study/confirmatory-time.md) · [Results by threshold, delay and cell](study/time_summary.csv)
+
+On a second delayed task built from smartphone movement data, the auxiliary objective also took longer in all twelve pairs. One failed run accounted for 88% of the summed final accuracy gap. On intact activity windows the mean macro-F1 difference across four seeds was only 0.66 percentage points. [Measured-task results](study/measured_label_summary.csv)
+
+`python study/verify.py` checks the archived curves and survival summaries without training a network. The [CPU training instructions](study/README.md) give the dependencies and measured-data cache for retraining. The simulator and results in the repository root predate this study.
+
+Learning experiment by Vedant Thaker, Independent Researcher, Jeffersonville, Indiana, USA. Revised November 24, 2026. [Preparation record](study/PREPARATION.md)
 
 [Paper (PDF)](manuscript.pdf) · [Editable text](manuscript.md) · [Methods and study files](study/README.md) · [Manuscript history](study/VERSION.md)
 
